@@ -1,0 +1,15 @@
+from ollama import chat
+
+
+while(True):
+    message = input("ask : ")
+
+
+    response = chat(
+        model='llama3.2',
+        messages=[{'role': 'user', 'content': message}],
+    )
+    print( "Bot :", response.message.content)
+
+    if "bye" in message:
+        break
